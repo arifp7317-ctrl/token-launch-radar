@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board-wrap">Skip to the board</a>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">◉</div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Pre-token protocols, ranked by what a token would be worth if the record stayed as it is.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-label="Snapshot summary"></div>
+</header>
+<nav class="tabs" aria-label="Views">
+  <button type="button" class="tab active" data-view="board" aria-current="page">Board</button>
+  <button type="button" class="tab" data-view="live">Live tokens</button>
+  <button type="button" class="tab" data-view="model">Model &amp; validation</button>
+</nav>
+<main>
+  <section id="view-board" class="view" aria-label="Ranked board">
+    <div class="controls" id="controls"></div>
+    <p class="note" id="count-note" role="status"></p>
+    <div id="board-wrap" tabindex="-1">
+      <table id="board" class="board">
+        <thead id="board-head"></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <section id="detail" class="detail" aria-label="Protocol detail" hidden></section>
+  </section>
+  <section id="view-live" class="view" aria-label="Live tokens" hidden>
+    <p class="lede">These protocols already trade. The board never ranks them: their value is the market's own, shown here for comparison, not a model's.</p>
+    <table id="live-table" class="board">
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr></thead>
+      <tbody id="live-body"></tbody>
+    </table>
+  </section>
+  <section id="view-model" class="view" aria-label="Model and validation" hidden>
+    <div class="model-grid">
+      <div class="card" id="model-formula"></div>
+      <div class="card" id="model-validation"></div>
+      <div class="card wide" id="model-chart"></div>
+      <div class="card wide" id="model-categories"></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p id="method"></p>
+  <p id="source-line"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
